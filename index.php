@@ -1,66 +1,60 @@
 <?php
-namespace rasteiner\whenquery;
+use Kirby\Cms\App;
+use Kirby\Filesystem\F;
 
-use Kirby\Cms\App as Kirby;
-use Kirby\Form\Field\BlocksField;
-use Kirby\Form\Field\LayoutField;
+load([
+	'Rasteiner\GlobalProp\HasWhenQuery' => 'src/lib/classes/HasWhenQuery.php'
+], __DIR__);
 
-trait WhenQuery {
-    protected ?string $whenQuery;
+App::plugin('rasteiner/whenquery', [
+	'hooks' => [
+		// Runs after all plugins register their fields so both core and
+		// third-party field classes receive the `whenQuery` prop.
+		'system.loadPlugins:after' => function () {
+			$dir       = kirby()->root('cache') . '/rasteiner/whenquery';
+			$namespace = 'Rasteiner\\GlobalProp\\Dynamic';
+			$wrapped   = [];
 
-    public function setWhenQuery(?string $query)
-    {
-        $this->whenQuery = $query;
-    }
+			foreach (kirby()->extensions('fields') as $type => $class) {
+				// Skip invalid entries or `final` classes that cannot be
+				// extended in PHP.
+				if (
+					!is_string($class) ||
+					!class_exists($class) ||
+					(new ReflectionClass($class))->isFinal()
+				) {
+					continue;
+				}
 
-    public function whenQuery(): ?string
-    {
-        return $this->whenQuery;
-    }
+				// Hash the parent FQCN so the cached wrapper invalidates
+				// automatically if a plugin updates its field class.
+				$slug = preg_replace('/\W/', '_', $type);
+				$name = 'Wrapped_' . $slug . '_' . substr(md5($class), 0, 8);
+				$file = "$dir/$name.php";
 
-    public function props(): array 
-    {
-        return [
-            'whenQuery' => $this->whenQuery(),
-        ] + parent::props();
-    }
-}
+				// Generate a lightweight subclass injecting `HasWhenQuery`
+				if (!is_file($file)) {
+					$code = <<<PHP
+					<?php
 
-class QueryBlocksField extends BlocksField
-{
-    use WhenQuery;
-    
-    public function __construct($params)
-    {
-        parent::__construct($params);
-        $this->setWhenQuery($params['whenQuery'] ?? null);
-    }
+					namespace $namespace;
 
-    public function type(): string
-    {
-        return 'blocks';
-    }
-}
+					class $name extends \\$class
+					{
+						use \\Rasteiner\\GlobalProp\\HasWhenQuery;
+					}
 
-class QueryLayoutField extends LayoutField
-{
-    use WhenQuery;
-    
-    public function __construct($params)
-    {
-        parent::__construct($params);
-        $this->setWhenQuery($params['whenQuery'] ?? null);
-    }
+					PHP;
 
-    public function type(): string
-    {
-        return 'layout';
-    }
-}
+					F::write($file, $code);
+				}
 
-Kirby::plugin('rasteiner/whenquery', [
-   'fields' => [
-        'blocks' => QueryBlocksField::class,
-        'layout' => QueryLayoutField::class,
-    ],
+				require_once $file;
+				$wrapped[$type] = "$namespace\\$name";
+			}
+
+			// Re-register all wrapped field classes.
+			kirby()->extend(['fields' => $wrapped]);
+		}
+	]
 ]);
