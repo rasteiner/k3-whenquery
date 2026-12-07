@@ -1,0 +1,11 @@
+title: Default
+
+tabs:
+  content:
+    label: Content
+    icon: text
+    columns:
+      - width: 2/3
+        fields:
+          pages:
+            type: pagelist

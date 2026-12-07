@@ -1,0 +1,16 @@
+title: Site
+
+tabs:
+  content:
+    label: Content
+    icon: text
+    columns:
+      - width: 2/3
+        fields:
+          pages:
+            type: pagelist
+            label: Sandbox
+            blueprints: sandbox
+            image:
+              icon: 🧪
+              back: var(--color-background)

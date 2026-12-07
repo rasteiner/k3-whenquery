@@ -1,0 +1,182 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width="1280"
+	height="640"
+	viewBox="0 0 1280 640"
+	fill="none"
+>
+	<style>
+		:root {
+			/* --card-shadow: none; */
+			--card-shadow: url(#card-shadow);
+			--bg-code: rgb(0, 0, 0);
+			--border-code: hsl(0, 0%, 25%);
+			--bg-panel: #1f1f1f;
+			--border-panel: var(--border-code);
+
+			--text-muted: #8b8d94;
+			--text-white: #ffffff;
+			--text-dark: #16171a;
+
+			--prism-code-color: rgb(219, 219, 219);
+			--prism-key-atrule: rgb(240, 122, 122);
+			--prism-punctuation: rgb(173, 173, 173);
+			--prism-tag: rgb(240, 122, 122);
+			--prism-important: rgb(219, 219, 219);
+
+			--arrow-color: var(--text-white);
+			--info-positive-bg: #a9d454;
+
+			--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+			--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		}
+
+		.card {
+			filter: var(--card-shadow);
+		}
+		.code-surface {
+			fill: var(--bg-code);
+			stroke: var(--border-code);
+		}
+		.panel-surface {
+			fill: var(--bg-panel);
+			stroke: var(--border-panel);
+		}
+		.mono {
+			font-family: var(--font-mono);
+		}
+		.sans {
+			font-family: var(--font-sans);
+		}
+		.code-block {
+			font-size: 16.5px;
+			letter-spacing: -0.2px;
+			fill: var(--prism-code-color);
+		}
+		.tok-key {
+			fill: var(--prism-key-atrule);
+		}
+		.tok-punct {
+			fill: var(--prism-punctuation);
+		}
+		.tok-tag {
+			fill: var(--prism-tag);
+		}
+		.tok-important {
+			fill: var(--prism-important);
+		}
+	</style>
+
+	<defs>
+		<filter
+			id="card-shadow"
+			filterUnits="userSpaceOnUse"
+			x="0"
+			y="0"
+			width="1280"
+			height="640"
+		>
+			<feDropShadow
+				dx="0"
+				dy="16"
+				stdDeviation="20"
+				flood-color="#000000"
+				flood-opacity="0.35"
+			/>
+		</filter>
+	</defs>
+
+	<g class="card">
+		<rect class="code-surface" x="64" y="132" width="612" height="376" rx="10" />
+		<line class="code-surface" x1="64" y1="176" x2="676" y2="176" />
+		<text
+			class="mono"
+			x="92"
+			y="159"
+			fill="var(--text-muted)"
+			font-size="13"
+			font-weight="500"
+		>
+			site/blueprints/pages/article.yml
+		</text>
+
+		<g class="mono code-block">
+			<text x="92" y="216"><tspan class="tok-key">fields</tspan><tspan
+					class="tok-punct"
+				>:</tspan></text>
+			<text x="92" y="246"><tspan class="tok-key" dx="22">blocks</tspan><tspan
+					class="tok-punct"
+				>:</tspan></text>
+			<text x="92" y="276"><tspan class="tok-key" dx="44">type</tspan><tspan
+					class="tok-punct"
+				>: </tspan>blocks</text>
+			<text x="92" y="306"><tspan class="tok-key" dx="22">check</tspan><tspan
+					class="tok-punct"
+				>:</tspan></text>
+			<text x="92" y="336"><tspan class="tok-key" dx="44">label</tspan><tspan
+					class="tok-punct"
+				>: </tspan>WhenQuery Check</text>
+			<text x="92" y="366"><tspan class="tok-key" dx="44">type</tspan><tspan
+					class="tok-punct"
+				>: </tspan>info</text>
+			<text x="92" y="396"><tspan class="tok-key" dx="44">theme</tspan><tspan
+					class="tok-punct"
+				>: </tspan>positive</text>
+			<text x="92" y="426"><tspan class="tok-key" dx="44">whenQuery</tspan><tspan
+					class="tok-punct"
+				>: </tspan>_status <tspan class="tok-tag">!=</tspan> 'unlisted' <tspan
+					class="tok-important"
+				>&amp;&amp;</tspan></text>
+			<text x="92" y="456"><tspan dx="66">blocks </tspan><tspan
+					class="tok-punct"
+				>::</tspan>count($.type = 'image') <tspan
+					class="tok-punct"
+				>&gt;</tspan>= 3</text>
+		</g>
+	</g>
+
+	<g
+		stroke="var(--arrow-color)"
+		stroke-width="4"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	>
+		<line x1="707" y1="320" x2="729" y2="320" />
+		<polyline points="721,312 729,320 721,328" />
+	</g>
+
+	<g class="card">
+		<rect class="panel-surface" x="760" y="210" width="456" height="220" rx="10" />
+		<polyline
+			points="794,274 798.5,279 807,268"
+			stroke="var(--text-white)"
+			stroke-width="2.2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		/>
+		<text
+			class="sans"
+			x="816"
+			y="279"
+			fill="var(--text-white)"
+			font-size="16"
+			font-weight="600"
+		>
+			WhenQuery Check
+		</text>
+		<rect
+			x="792"
+			y="298"
+			width="392"
+			height="76"
+			rx="5"
+			fill="var(--info-positive-bg)"
+		/>
+		<text class="sans" x="808" y="330" fill="var(--text-dark)" font-size="15.5">
+			Page is not unlisted and the blocks field
+		</text>
+		<text class="sans" x="808" y="352" fill="var(--text-dark)" font-size="15.5">
+			has at least 3 image blocks!
+		</text>
+	</g>
+</svg>

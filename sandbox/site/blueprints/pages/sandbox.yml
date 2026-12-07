@@ -1,0 +1,137 @@
+title: 🧪 Sandbox
+
+options:
+  preview: false
+  move: false
+  changeSlug: false
+  delete: false
+
+tabs:
+  mixedTab:
+    label: Mixed
+    icon: text
+    columns:
+      - width: 2/3
+        fields:          
+          site_notice:
+            extends: fields/info
+            text: Site title is set.
+            whenQuery: _title != null
+
+          page_status:
+            type: info
+            label: Page Status
+            theme: warning
+            text: Set the status of this page to `unlisted`.
+            whenQuery: _status != 'unlisted'
+          
+          pagestatus_notice:
+            extends: fields/info
+            text: 'Page status is `{{ page.status }}`'
+            whenQuery: _status = 'unlisted'
+          
+          line001:
+            type: line
+          
+          tags:
+            label: Tags
+            type: tags
+            help: Add a `featured` tag.
+
+          tags_notice:
+            extends: fields/info
+            text: "`{{ page.blueprint.field('tags').label }}`: Has a **featured** tag."
+            whenQuery: tags =~ 'featured'
+          
+          line002:
+            type: line
+          
+          blocks_with_headings:
+            label: 2 Headings Block
+            type: blocks
+            help: Add at least 2 headings.
+
+          blocks_notice:
+            extends: fields/info
+            text: >
+              `{{ page.blueprint.field('blocks_with_headings').label }}`: Has at
+              least 2 headings.
+            whenQuery: blocks_with_headings ::count($.type = 'heading') >= 2
+          
+          line003:
+            type: line
+          
+          percentages:
+            type: structure
+            label: '100%'
+            help: The sum of all fields must be 100.
+            fields:
+              percent:
+                type: number
+                after: '%'
+
+          percentagesEncouragement:
+            extends: fields/info
+            text: >
+              `{{ page.blueprint.field('percentages').label }}`: Sum of all
+              fields is exactly 100.
+            whenQuery: percentages ::reduce($1 + $.percent, 0) = 100
+  imagesTab:
+    label: Images
+    icon: image
+    columns:
+      - width: 1/4
+        fields:
+          image_blocks:
+            type: blocks
+            fieldsets:
+              - image
+          
+          test_notice:
+            extends: fields/info
+            text: >
+              `{{ page.blueprint.field('image_blocks').label }}`
+              has at least one selected image with a crop ratio of `3/1` or `16/9`.
+            whenQuery: >
+              image_blocks ::count($.type = 'image' && $.content.image[0] != null
+              && $.content.ratio =~ ['3/1', '16/9']) >= 1
+
+
+  blocksOverridesTab:
+    label: Custom Blocks
+    icon: box
+    columns:
+      - width: 2/3
+        fields:
+          blocks_override_note:
+            type: info
+            label: Plugin Compatibility Test (Blocks & Layout Override)
+            text: >
+              The `blocks` field below is overridden by a custom block
+              (`CustomBlocksField extends BlocksField`), which has its own
+              `customProp` ({{ page.blueprint.field('blocks_override').customProp }}).
+              
+              `whenQuery` dynamically wraps whatever field class is
+              registered (`Wrapped_blocks_* extends CustomBlocksField`), so both
+              the custom field override and `whenQuery` should work together
+              without conflicts.
+              
+          toggle_blocks_override:
+            type: toggle
+            label: Show "{{ page.blueprint.field('blocks_override').label }}"
+            default: true
+          
+          blocks_override:
+            type: blocks
+            label: Blocks Override
+            customProp: "*btw, this is the value of `customProp`*"
+            whenQuery: toggle_blocks_override = true
+            help: Add at least 3 block entries.
+          
+          blocks_override_info:
+            extends: fields/info
+            text: >
+              `{{ page.blueprint.field('blocks_override').label }}` field is
+              visible!
+            whenQuery:
+              toggle_blocks_override = true && blocks_override ::count() > 2
