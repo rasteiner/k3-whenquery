@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -e
+
+php=()
+frontend=()
+
+while read -r file; do
+	case "$file" in
+		*.php)
+			php+=("$file")
+			;;
+		*.ts|*.vue|*.js|*.json|*.css)
+			frontend+=("$file")
+			;;
+	esac
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+if [[ ${#php[@]} -gt 0 ]]; then
+	echo "### PHP-CS-Fixer"
+	composer exec php-cs-fixer fix -- --config=.php-cs-fixer.dist.php "${php[@]}"
+	git add "${php[@]}"
+fi
+
+if [[ ${#frontend[@]} -gt 0 ]]; then
+	echo "### Oxfmt & ESLint"
+	pnpm exec oxfmt "${frontend[@]}"
+	pnpm exec eslint --fix "${frontend[@]}"
+	git add "${frontend[@]}"
+fi

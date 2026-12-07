@@ -1,18 +1,31 @@
 {
-  "name": "whenquery",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "watch": "esbuild ./src/index.ts --watch --bundle --outfile=index.js",
-    "build": "esbuild ./src/index.ts --minify --bundle --outfile=index.js",
-    "test": "jest --silent=false --noStackTrace"
-  },
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@types/jest": "^27.0.3",
-    "esbuild": "^0.14.2",
-    "esbuild-runner": "^2.2.1",
-    "jest": "^27.4.3"
-  }
+	"type": "module",
+	"private": true,
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"dev": "kirbyup dev src/panel/index.ts",
+		"build": "kirbyup src/panel/index.ts",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"test": "vitest run",
+		"prepare": "git config core.hooksPath scripts"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^26.6.11",
+		"eslint": "^10.16.0",
+		"eslint-plugin-yml": "^2.0.2",
+		"jiti": "^2.7.0",
+		"kirbyup": "^4.0.0",
+		"kirbyuse": "^2.0.0",
+		"oxfmt": "^0.80.0",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.74.0",
+		"vitest": "^5.1.2",
+		"vue": "^3.5.47"
+	}
 }

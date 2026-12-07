@@ -1,0 +1,32 @@
+# Git
+/.github/ export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+
+# Build tooling
+/scripts/ export-ignore
+/src/assets/ export-ignore
+/src/env.d.ts export-ignore
+/src/panel/ export-ignore
+/eslint.config.* export-ignore
+/kirbyup.config.* export-ignore
+/tsconfig.json export-ignore
+/vitest.config.* export-ignore
+/.oxfmtrc.* export-ignore
+
+# Node.js
+/package.json export-ignore
+/pnpm-lock.yaml export-ignore
+/pnpm-workspace.yaml export-ignore
+
+# Development
+/.editorconfig export-ignore
+/.vscode/ export-ignore
+/.nova/ export-ignore
+/composer.lock export-ignore
+/sandbox/ export-ignore
+
+# Quality assurance
+/.php-cs-fixer.* export-ignore
+/phpunit.xml.dist export-ignore
+/tests/ export-ignore

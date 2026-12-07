@@ -1,22 +1,50 @@
 {
-  "name": "rasteiner/k3-whenquery",
-  "description": "Conditionally show fields and sections. Better.",
-  "type": "kirby-plugin",
-  "version": "0.5.0",
-  "license": "MIT",
-  "homepage": "https://getkirby.com/plugins/rasteiner/whenquery",
-  "authors": [
-    {
-      "name": "Roman Steiner",
-      "email": "roman@toastlab.ch",
-      "homepage": "https://getkirby.com/plugins/rasteiner"
-    }
-  ],
-  "require": {
-    "getkirby/composer-installer": "^1.2",
-    "getkirby/cms": ">=3.8"
-  },
-  "extra": {
-    "installer-name": "k3-whenquery"
-  }
+	"name": "rasteiner/k3-whenquery",
+	"description": "Conditionally show fields. Better.",
+	"type": "kirby-plugin",
+	"version": "1.0.0",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Roman Steiner",
+			"email": "roman@toastlab.ch"
+		}
+	],
+	"keywords": [
+		"kirby",
+		"kirby-cms",
+		"kirby-plugin"
+	],
+	"require": {
+		"php": ">=8.3",
+		"getkirby/composer-installer": "^1"
+	},
+	"require-dev": {
+		"getkirby/cms": "^6",
+		"getkirby/php-cs": "^0.3.0"
+	},
+	"conflict": {
+		"getkirby/cms": "<6"
+	},
+	"scripts": {
+		"start": [
+			"Composer\\Config::disableProcessTimeout",
+			"@php -S localhost:8000 -t sandbox/public vendor/getkirby/cms/router.php"
+		],
+		"csfix": "php-cs-fixer fix --verbose",
+		"cscheck": "php-cs-fixer fix --dry-run --diff"
+	},
+	"config": {
+		"optimize-autoloader": true,
+		"allow-plugins": {
+			"getkirby/composer-installer": true
+		}
+	},
+	"extra": {
+		"kirby-cms-path": false,
+		"kirby": {
+			"compatible": "^6.0"
+		},
+		"installer-name": "k3-whenquery"
+	}
 }

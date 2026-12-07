@@ -1,7 +1,18 @@
 {
-  "compilerOptions": {
-    "types": [
-      "jest"
-    ],
-  }
+	"compilerOptions": {
+		"lib": ["ESNext", "DOM", "DOM.Iterable"],
+		"moduleDetection": "force",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"resolveJsonModule": true,
+		"types": ["node"],
+		"allowJs": true,
+		"checkJs": false,
+		"noUncheckedIndexedAccess": true,
+		"noEmit": true,
+		"verbatimModuleSyntax": true,
+		"erasableSyntaxOnly": true,
+		"skipLibCheck": true
+	},
+	"include": ["src/panel/**/*.ts", "tests/**/*.ts", "eslint.config.ts"]
 }
