@@ -42,24 +42,24 @@ Add a `whenQuery` property to your fields and sections. The expression in this q
 title: Woofler page
 
 fields:
-	foosables:
-		type: select
-		label: Foosables
-		options:
-			gerryconas: Gerryconas
-			peterwands: Peterwands
-			perlskippies: Perl Skippies
+  foosables:
+    type: select
+    label: Foosables
+    options:
+      gerryconas: Gerryconas
+      peterwands: Peterwands
+      perlskippies: Perl Skippies
 
-	barsters:
-		type: range
-		label: Barsters
+  barsters:
+    type: range
+    label: Barsters
 
-	warning:
-		type: info
-		label: Woofling warning
-		text: Having more than 30 Barsters is **not recommended** while wooffling Gerryconas.
-		theme: negative
-		whenQuery: foosables = 'gerryconas' && barsters > 30   
+  warning:
+    type: info
+    label: Woofling warning
+    text: Having more than 30 Barsters is **not recommended** while wooffling Gerryconas.
+    theme: negative
+    whenQuery: foosables = 'gerryconas' && barsters > 30   
 ```
 
 ### Expression Language Syntax
@@ -137,15 +137,15 @@ Inside of the parentheses, the symbol `$` represents the "current" item.
 
 ```yml
 fields:
-	blocks:
-		type: blocks
-		
-	imagesEncouragement:
-		type: info
-		label: Nice job!
-		text: Good! You have at least 13 images in this post. This will be a **great** post.
-		theme: positive
-		whenQuery: blocks ::count($.type = 'image') >= 13
+  blocks:
+    type: blocks
+    
+  imagesEncouragement:
+    type: info
+    label: Nice job!
+    text: Good! You have at least 13 images in this post. This will be a **great** post.
+    theme: positive
+    whenQuery: blocks ::count($.type = 'image') >= 13
 ``` 
 
 #### Array reducers
@@ -161,19 +161,19 @@ The array is always traversed left to right.
 
 ```yml
 fields:
-	percentages:
-		type: structure
-		fields:
-			percent:
-				type: number
-				after: "%"
+  percentages:
+    type: structure
+    fields:
+      percent:
+        type: number
+        after: "%"
 
-	percentagesEncouragement:
-		type: info
-		label: Math GENIUS!
-		text: Great job! The sum of all percentages is exactly 100%.
-		theme: positive
-		whenQuery: percentages ::reduce($1 + $.percent, 0) = 100
+  percentagesEncouragement:
+    type: info
+    label: Math GENIUS!
+    text: Great job! The sum of all percentages is exactly 100%.
+    theme: positive
+    whenQuery: percentages ::reduce($1 + $.percent, 0) = 100
 ```
 
 An example usage without an initial value:
@@ -243,15 +243,15 @@ These properties are accessible by prepending an underscore (`_`) to their name,
 
 ```yml
 fields:
-		date:
-				type: date
+  date:
+    type: date
 
-		dateInfo:
-				type: info
-				label: Heads up!
-				text: This page is listed, its date will be ignored for sorting.
-				theme: positive
-				whenQuery: date && _status = 'listed'
+  dateInfo:
+    type: info
+    label: Heads up!
+    text: This page is listed, its date will be ignored for sorting.
+    theme: positive
+    whenQuery: date && _status = 'listed'
 ```
 
 ## Known issues
@@ -277,17 +277,17 @@ Requires PHP 8.3 or later, Composer, Node.js 24 or later, and pnpm.
 
 2. Run the built-in PHP server, or Your server of choice:
 
-	 ```bash
-	 composer start
-	 ```
+	```bash
+	composer start
+	```
 
-	 *(Visiting `http://localhost:8000` will open the panel.)*
+	*(Visiting `http://localhost:8000` will open the panel.)*
 
 3. Start the development server:
 
-	 ```bash
-	 pnpm dev
-	 ```
+	```bash
+	pnpm dev
+	```
 
 ### Code Style & Testing
 
