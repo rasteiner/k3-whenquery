@@ -3,6 +3,7 @@
 
 # IDE
 .nova/
+.vscode/
 
 # Log files
 *.log
