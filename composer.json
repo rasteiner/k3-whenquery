@@ -32,7 +32,11 @@
 			"@php -S localhost:8000 -t sandbox/public vendor/getkirby/cms/router.php"
 		],
 		"csfix": "php-cs-fixer fix --verbose",
-		"cscheck": "php-cs-fixer fix --dry-run --diff"
+		"cscheck": [
+			"php-cs-fixer fix --dry-run --diff",
+			"@yamllint"
+		],
+		"yamllint": "@php scripts/lint-yaml.php"
 	},
 	"config": {
 		"optimize-autoloader": true,

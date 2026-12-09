@@ -8,7 +8,7 @@
 /src/assets/ export-ignore
 /src/env.d.ts export-ignore
 /src/panel/ export-ignore
-/eslint.config.* export-ignore
+/oxlint.config.* export-ignore
 /kirbyup.config.* export-ignore
 /tsconfig.json export-ignore
 /vitest.config.* export-ignore

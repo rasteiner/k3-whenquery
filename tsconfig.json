@@ -14,5 +14,5 @@
 		"erasableSyntaxOnly": true,
 		"skipLibCheck": true
 	},
-	"include": ["src/panel/**/*.ts", "tests/**/*.ts", "eslint.config.ts"]
+	"include": ["src/panel/**/*.ts", "tests/**/*.ts", "oxlint.config.ts"]
 }

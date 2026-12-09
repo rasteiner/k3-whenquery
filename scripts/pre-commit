@@ -3,27 +3,34 @@ set -e
 
 php=()
 frontend=()
+yaml=()
 
+# Group staged files by toolchain
 while read -r file; do
 	case "$file" in
-		*.php)
-			php+=("$file")
-			;;
-		*.ts|*.vue|*.js|*.json|*.css)
-			frontend+=("$file")
-			;;
+		*.php) php+=("$file") ;;
+		*.ts|*.vue|*.js|*.json|*.css) frontend+=("$file") ;;
+		*.yml|*.yaml) frontend+=("$file"); yaml+=("$file") ;;
 	esac
 done < <(git diff --cached --name-only --diff-filter=ACMR)
 
+# Format PHP files via Composer and re-stage
 if [[ ${#php[@]} -gt 0 ]]; then
-	echo "### PHP-CS-Fixer"
-	composer exec php-cs-fixer fix -- --config=.php-cs-fixer.dist.php "${php[@]}"
+	echo "### PHP"
+	composer csfix
 	git add "${php[@]}"
 fi
 
+# Format & lint frontend/YAML files via pnpm scripts and re-stage
 if [[ ${#frontend[@]} -gt 0 ]]; then
-	echo "### Oxfmt & ESLint"
-	pnpm exec oxfmt "${frontend[@]}"
-	pnpm exec eslint --fix "${frontend[@]}"
+	echo "### Frontend"
+	pnpm format "${frontend[@]}"
+	pnpm lint:fix "${frontend[@]}"
 	git add "${frontend[@]}"
+fi
+
+# Validate YAML syntax via Composer (until Oxlint supports YAML natively)
+if [[ ${#yaml[@]} -gt 0 ]]; then
+	echo "### YAML"
+	composer yamllint
 fi
